@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Startup Ideas — {{date}}</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0f0f13;
+    --surface: #1a1a24;
+    --surface2: #23233a;
+    --border: #2a2a40;
+    --text: #e4e4ed;
+    --text2: #9393a8;
+    --accent: #818cf8;
+    --accent2: #6366f1;
+    --green: #34d399;
+    --yellow: #fbbf24;
+    --red: #f87171;
+    --radius: 16px;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 24px 16px 80px;
+  }
+
+  .container { max-width: 720px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 48px 0 32px;
+    animation: fadeDown 0.6s ease;
+  }
+  .header .tag {
+    display: inline-block;
+    background: var(--accent2);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .header h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+  .header .meta { color: var(--text2); font-size: 14px; }
+  .header .domain {
+    display: inline-block;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 8px 20px;
+    border-radius: 24px;
+    margin-top: 16px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* Summary bar */
+  .summary-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+  .stat-card .value { font-size: 22px; font-weight: 800; color: var(--accent); }
+  .stat-card .label { font-size: 11px; color: var(--text2); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+  /* Market pulse */
+  .market-pulse {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+  .market-pulse h2 { font-size: 16px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .market-pulse p { color: var(--text2); font-size: 14px; line-height: 1.7; }
+  .trend-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .trend-pill {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--text2);
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .trend-pill:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+  /* Idea cards */
+  .idea-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    animation: fadeUp 0.5s ease both;
+  }
+  .idea-card:nth-child(1) { animation-delay: 0.3s; }
+  .idea-card:nth-child(2) { animation-delay: 0.4s; }
+  .idea-card:nth-child(3) { animation-delay: 0.5s; }
+  .idea-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(99,102,241,0.1); }
+
+  .idea-header {
+    padding: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    user-select: none;
+  }
+
+  /* Score ring */
+  .score-ring {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    position: relative;
+  }
+  .score-ring svg { transform: rotate(-90deg); }
+  .score-ring .bg { fill: none; stroke: var(--surface2); stroke-width: 4; }
+  .score-ring .progress { fill: none; stroke-width: 4; stroke-linecap: round; transition: stroke-dashoffset 1s ease; }
+  .score-ring .value-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .idea-info { flex: 1; min-width: 0; }
+  .idea-rank {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .idea-name { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+  .idea-pitch { color: var(--text2); font-size: 14px; }
+
+  .expand-icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    align-self: center;
+  }
+  .expand-icon svg { width: 16px; height: 16px; stroke: var(--text2); transition: transform 0.3s; }
+  .idea-card.open .expand-icon { background: var(--accent2); }
+  .idea-card.open .expand-icon svg { stroke: #fff; transform: rotate(180deg); }
+
+  /* Expandable detail */
+  .idea-detail {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .idea-card.open .idea-detail { max-height: 2000px; }
+
+  .detail-inner { padding: 0 24px 24px; }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .detail-block {
+    background: var(--surface2);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .detail-block.full { grid-column: 1 / -1; }
+  .detail-block .block-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--text2);
+    margin-bottom: 8px;
+  }
+  .detail-block .block-label .icon { margin-right: 4px; }
+  .detail-block p, .detail-block li { font-size: 13px; color: var(--text); line-height: 1.6; }
+  .detail-block ul { list-style: none; padding: 0; }
+  .detail-block li { padding: 4px 0; padding-left: 16px; position: relative; }
+  .detail-block li::before { content: ''; position: absolute; left: 0; top: 12px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+  /* Score bars */
+  .score-bars { margin-bottom: 20px; }
+  .score-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .score-bar-label { font-size: 12px; color: var(--text2); width: 100px; flex-shrink: 0; }
+  .score-bar-track {
+    flex: 1;
+    height: 6px;
+    background: var(--surface2);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s ease;
+    width: 0;
+  }
+  .score-bar-num { font-size: 13px; font-weight: 700; width: 24px; text-align: right; }
+
+  /* Risk pills */
+  .risk-item {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+  }
+  .risk-item .risk-label { color: var(--red); font-size: 13px; font-weight: 600; }
+  .risk-item .risk-mit { color: var(--green); font-size: 12px; margin-top: 4px; }
+
+  /* Quick start */
+  .quick-start {
+    background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(129,140,248,0.05));
+    border: 1px solid rgba(99,102,241,0.3);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 16px;
+  }
+  .quick-start h4 { font-size: 13px; color: var(--accent); margin-bottom: 8px; }
+  .quick-start p { font-size: 13px; line-height: 1.7; color: var(--text); }
+
+  /* Validation checklist */
+  .checklist label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text);
+    transition: opacity 0.2s;
+  }
+  .checklist input[type="checkbox"] { display: none; }
+  .checklist .check-box {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    margin-top: 1px;
+  }
+  .checklist .check-box svg { width: 12px; height: 12px; stroke: transparent; stroke-width: 3; fill: none; }
+  .checklist input:checked + .check-box { background: var(--accent2); border-color: var(--accent2); }
+  .checklist input:checked + .check-box svg { stroke: #fff; }
+  .checklist input:checked ~ .check-text { text-decoration: line-through; opacity: 0.5; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 40px 0 0;
+    animation: fadeUp 0.6s ease 0.6s both;
+  }
+  .footer .tomorrow {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: inline-block;
+    padding: 16px 32px;
+    border-radius: 12px;
+  }
+  .footer .tomorrow .label { font-size: 11px; color: var(--text2); text-transform: uppercase; letter-spacing: 1px; }
+  .footer .tomorrow .value { font-size: 16px; font-weight: 600; color: var(--accent); margin-top: 4px; }
+  .footer .credit { color: var(--text2); font-size: 11px; margin-top: 24px; opacity: 0.5; }
+
+  /* Animations */
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 600px) {
+    .summary-bar { grid-template-columns: 1fr; }
+    .detail-grid { grid-template-columns: 1fr; }
+    .idea-header { gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="tag">Daily Briefing</div>
+    <h1>Startup Ideas</h1>
+    <div class="meta">{{date}} &middot; 3 min read</div>
+    <div class="domain">{{domain}}</div>
+  </div>
+
+  <!-- Stats -->
+  <div class="summary-bar">
+    <div class="stat-card">
+      <div class="value">{{topIdeas.length}}</div>
+      <div class="label">Niche Ideas</div>
+    </div>
+    <div class="stat-card">
+      <div class="value">{{gaps.length}}</div>
+      <div class="label">Market Gaps</div>
+    </div>
+    <div class="stat-card">
+      <div class="value">{{sources.length}}</div>
+      <div class="label">Sources</div>
+    </div>
+  </div>
+
+  <!-- Market Pulse -->
+  <div class="market-pulse">
+    <h2>Market Pulse</h2>
+    <p>{{summary}}</p>
+    <p style="margin-top: 8px; font-size: 13px; color: var(--accent);">{{marketSize}}</p>
+    <div class="trend-pills">
+      {{#each trends}}
+      <span class="trend-pill">{{this}}</span>
+      {{/each}}
+    </div>
+  </div>
+
+  <!-- Ideas -->
+  <div id="ideas">
+    {{#each topIdeas}}
+    <div class="idea-card" data-index="{{@index}}">
+      <div class="idea-header" onclick="toggleCard(this)">
+        <div class="score-ring">
+          <svg width="64" height="64" viewBox="0 0 64 64">
+            <circle class="bg" cx="32" cy="32" r="28"/>
+            <circle class="progress" cx="32" cy="32" r="28"
+              stroke-dasharray="175.9"
+              stroke-dashoffset="175.9"
+              data-score="{{scores.weightedTotal}}"
+            />
+          </svg>
+          <div class="value-text">{{fixedScore scores.weightedTotal}}</div>
+        </div>
+        <div class="idea-info">
+          <div class="idea-rank">Idea #{{inc @index}}</div>
+          <div class="idea-name">{{name}}</div>
+          <div class="idea-pitch">{{oneLiner}}</div>
+        </div>
+        <div class="expand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+
+      <div class="idea-detail">
+        <div class="detail-inner">
+
+          <div class="detail-grid">
+            <div class="detail-block">
+              <div class="block-label"><span class="icon">&#x1f534;</span> Problem</div>
+              <p>{{problem}}</p>
+            </div>
+            <div class="detail-block">
+              <div class="block-label"><span class="icon">&#x1f7e2;</span> Solution</div>
+              <p>{{solution}}</p>
+            </div>
+            <div class="detail-block">
+              <div class="block-label">Target Customer</div>
+              <p>{{targetCustomer}}</p>
+            </div>
+            <div class="detail-block">
+              <div class="block-label">Business Model</div>
+              <p>{{businessModel}} &mdash; {{pricing}}</p>
+            </div>
+            <div class="detail-block full">
+              <div class="block-label">Competitive Edge</div>
+              <p>{{competitiveAdvantage}}</p>
+            </div>
+          </div>
+
+          <!-- Score breakdown -->
+          <div class="score-bars">
+            <div class="score-bar-row">
+              <span class="score-bar-label">Problem</span>
+              <div class="score-bar-track"><div class="score-bar-fill" data-width="{{scores.problemSeverity}}" style="background:var(--red);"></div></div>
+              <span class="score-bar-num">{{scores.problemSeverity}}</span>
+            </div>
+            <div class="score-bar-row">
+              <span class="score-bar-label">Timing</span>
+              <div class="score-bar-track"><div class="score-bar-fill" data-width="{{scores.marketTiming}}" style="background:var(--yellow);"></div></div>
+              <span class="score-bar-num">{{scores.marketTiming}}</span>
+            </div>
+            <div class="score-bar-row">
+              <span class="score-bar-label">Feasibility</span>
+              <div class="score-bar-track"><div class="score-bar-fill" data-width="{{scores.executionFeasibility}}" style="background:var(--green);"></div></div>
+              <span class="score-bar-num">{{scores.executionFeasibility}}</span>
+            </div>
+            <div class="score-bar-row">
+              <span class="score-bar-label">Defensibility</span>
+              <div class="score-bar-track"><div class="score-bar-fill" data-width="{{scores.defensibility}}" style="background:var(--accent);"></div></div>
+              <span class="score-bar-num">{{scores.defensibility}}</span>
+            </div>
+            <div class="score-bar-row">
+              <span class="score-bar-label">Revenue</span>
+              <div class="score-bar-track"><div class="score-bar-fill" data-width="{{scores.revenueClarity}}" style="background:var(--accent2);"></div></div>
+              <span class="score-bar-num">{{scores.revenueClarity}}</span>
+            </div>
+          </div>
+
+          <!-- Risks -->
+          {{#each risks}}
+          <div class="risk-item">
+            <div class="risk-label">&#9888;&#65039; {{risk}}</div>
+            <div class="risk-mit">&#8594; {{mitigation}}</div>
+          </div>
+          {{/each}}
+
+          <!-- Validation checklist -->
+          <div style="margin-top: 16px;">
+            <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text2);margin-bottom:8px;">Validate This Week</div>
+            <div class="checklist">
+              {{#each validationSteps}}
+              <label>
+                <input type="checkbox">
+                <span class="check-box"><svg viewBox="0 0 24 24"><polyline points="4 12 10 18 20 6"/></svg></span>
+                <span class="check-text">{{this}}</span>
+              </label>
+              {{/each}}
+            </div>
+          </div>
+
+          {{#if foundersQuickStart}}
+          <div class="quick-start">
+            <h4>&#9889; Founder's Quick Start</h4>
+            <p>{{foundersQuickStart}}</p>
+          </div>
+          {{/if}}
+
+        </div>
+      </div>
+    </div>
+    {{/each}}
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    {{#if tomorrowDomain}}
+    <div class="tomorrow">
+      <div class="label">Tomorrow's Domain</div>
+      <div class="value">{{tomorrowDomain}}</div>
+    </div>
+    {{/if}}
+    <div class="credit">Generated by Startup Ideas Pipeline &middot; Powered by Claude</div>
+  </div>
+
+</div>
+
+<script>
+function toggleCard(header) {
+  const card = header.closest('.idea-card');
+  const wasOpen = card.classList.contains('open');
+  card.classList.toggle('open');
+  // Animate score bars on first open
+  if (!wasOpen) {
+    card.querySelectorAll('.score-bar-fill').forEach(bar => {
+      const w = bar.dataset.width;
+      setTimeout(() => { bar.style.width = (w * 10) + '%'; }, 50);
+    });
+  }
+}
+
+// Animate score rings on load
+window.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.score-ring .progress').forEach(circle => {
+    const score = parseFloat(circle.dataset.score);
+    const circumference = 175.9;
+    const offset = circumference - (score / 10) * circumference;
+    // Color based on score
+    if (score >= 8) circle.style.stroke = 'var(--green)';
+    else if (score >= 6) circle.style.stroke = 'var(--yellow)';
+    else circle.style.stroke = 'var(--red)';
+    setTimeout(() => { circle.style.strokeDashoffset = offset; }, 300);
+  });
+
+  // Auto-open first card
+  const first = document.querySelector('.idea-card');
+  if (first) {
+    first.classList.add('open');
+    first.querySelectorAll('.score-bar-fill').forEach(bar => {
+      setTimeout(() => { bar.style.width = (bar.dataset.width * 10) + '%'; }, 600);
+    });
+  }
+});
+</script>
+
+</body>
+</html>

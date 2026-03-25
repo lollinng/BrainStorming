@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin:0;padding:0;background-color:#f3f4f6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f3f4f6;padding:24px 0;">
+    <tr>
+      <td align="center">
+        <table width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;">
+
+          <!-- Header -->
+          <tr>
+            <td style="background:linear-gradient(135deg,#6366f1,#8b5cf6);border-radius:12px 12px 0 0;padding:32px 24px;text-align:center;">
+              <h1 style="margin:0;color:#ffffff;font-size:24px;font-weight:700;">🚀 Daily Startup Ideas</h1>
+              <p style="margin:8px 0 0;color:#e0e7ff;font-size:14px;">{{date}} · {{domain}}</p>
+            </td>
+          </tr>
+
+          <!-- Executive Summary -->
+          <tr>
+            <td style="background-color:#ffffff;padding:24px;border-left:1px solid #e5e7eb;border-right:1px solid #e5e7eb;">
+              <h2 style="margin:0 0 12px;color:#1f2937;font-size:18px;">📊 Market Overview</h2>
+              <p style="margin:0 0 8px;color:#4b5563;font-size:14px;line-height:1.6;">{{summary}}</p>
+              <p style="margin:0;color:#6b7280;font-size:13px;"><strong>Market Size:</strong> {{marketSize}}</p>
+            </td>
+          </tr>
+
+          <!-- Key Trends -->
+          <tr>
+            <td style="background-color:#f9fafb;padding:16px 24px;border-left:1px solid #e5e7eb;border-right:1px solid #e5e7eb;">
+              <h3 style="margin:0 0 8px;color:#374151;font-size:14px;">🔮 Key Trends</h3>
+              {{#each trends}}
+              <span style="display:inline-block;background-color:#eef2ff;color:#4338ca;font-size:12px;padding:4px 10px;border-radius:12px;margin:2px 4px 2px 0;">{{this}}</span>
+              {{/each}}
+            </td>
+          </tr>
+
+          <!-- Top Ideas -->
+          {{#each topIdeas}}
+          <tr>
+            <td style="background-color:#ffffff;padding:24px;border-left:1px solid #e5e7eb;border-right:1px solid #e5e7eb;{{#unless @first}}border-top:2px solid #e5e7eb;{{/unless}}">
+
+              <!-- Idea Header -->
+              <table width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td>
+                    <span style="display:inline-block;background-color:{{scoreBadgeBg scores.weightedTotal}};color:{{scoreBadgeColor scores.weightedTotal}};font-size:12px;font-weight:700;padding:4px 10px;border-radius:12px;margin-bottom:8px;">
+                      Score: {{fixedScore scores.weightedTotal}}/10
+                    </span>
+                    <span style="display:inline-block;background-color:#eef2ff;color:#4338ca;font-size:12px;font-weight:600;padding:4px 10px;border-radius:12px;margin-left:4px;">
+                      #{{rank}}
+                    </span>
+                  </td>
+                </tr>
+              </table>
+
+              <h2 style="margin:12px 0 4px;color:#1f2937;font-size:20px;">{{name}}</h2>
+              <p style="margin:0 0 16px;color:#6366f1;font-size:15px;font-style:italic;">{{oneLiner}}</p>
+
+              <!-- Problem & Solution -->
+              <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:16px;">
+                <tr>
+                  <td width="50%" valign="top" style="padding-right:8px;">
+                    <div style="background-color:#fef2f2;border-radius:8px;padding:12px;">
+                      <h4 style="margin:0 0 6px;color:#991b1b;font-size:13px;">❌ Problem</h4>
+                      <p style="margin:0;color:#4b5563;font-size:13px;line-height:1.5;">{{problem}}</p>
+                    </div>
+                  </td>
+                  <td width="50%" valign="top" style="padding-left:8px;">
+                    <div style="background-color:#f0fdf4;border-radius:8px;padding:12px;">
+                      <h4 style="margin:0 0 6px;color:#166534;font-size:13px;">✅ Solution</h4>
+                      <p style="margin:0;color:#4b5563;font-size:13px;line-height:1.5;">{{solution}}</p>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Details Grid -->
+              <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:16px;">
+                <tr>
+                  <td width="50%" valign="top" style="padding:4px 8px 4px 0;">
+                    <p style="margin:0;color:#6b7280;font-size:12px;font-weight:600;text-transform:uppercase;">Target Customer</p>
+                    <p style="margin:4px 0 12px;color:#1f2937;font-size:13px;">{{targetCustomer}}</p>
+                  </td>
+                  <td width="50%" valign="top" style="padding:4px 0 4px 8px;">
+                    <p style="margin:0;color:#6b7280;font-size:12px;font-weight:600;text-transform:uppercase;">Business Model</p>
+                    <p style="margin:4px 0 12px;color:#1f2937;font-size:13px;">{{businessModel}}</p>
+                  </td>
+                </tr>
+                <tr>
+                  <td width="50%" valign="top" style="padding:4px 8px 4px 0;">
+                    <p style="margin:0;color:#6b7280;font-size:12px;font-weight:600;text-transform:uppercase;">Pricing</p>
+                    <p style="margin:4px 0 12px;color:#1f2937;font-size:13px;">{{pricing}}</p>
+                  </td>
+                  <td width="50%" valign="top" style="padding:4px 0 4px 8px;">
+                    <p style="margin:0;color:#6b7280;font-size:12px;font-weight:600;text-transform:uppercase;">Market Size</p>
+                    <p style="margin:4px 0 12px;color:#1f2937;font-size:13px;">{{marketSizeEstimate}}</p>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Competitive Advantage -->
+              <div style="background-color:#eff6ff;border-left:3px solid #6366f1;padding:12px;border-radius:0 8px 8px 0;margin-bottom:16px;">
+                <h4 style="margin:0 0 4px;color:#4338ca;font-size:13px;">🏰 Competitive Advantage</h4>
+                <p style="margin:0;color:#4b5563;font-size:13px;line-height:1.5;">{{competitiveAdvantage}}</p>
+              </div>
+
+              <!-- Go-to-Market -->
+              <div style="margin-bottom:16px;">
+                <h4 style="margin:0 0 6px;color:#374151;font-size:13px;">🚀 Go-to-Market (First 6 Months)</h4>
+                <p style="margin:0;color:#4b5563;font-size:13px;line-height:1.5;">{{goToMarket}}</p>
+              </div>
+
+              <!-- Scores -->
+              <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:16px;">
+                <tr>
+                  <td style="padding:2px 4px;font-size:12px;color:#6b7280;">Problem</td>
+                  <td style="padding:2px 4px;font-size:12px;color:#6b7280;">Timing</td>
+                  <td style="padding:2px 4px;font-size:12px;color:#6b7280;">Feasibility</td>
+                  <td style="padding:2px 4px;font-size:12px;color:#6b7280;">Defensibility</td>
+                  <td style="padding:2px 4px;font-size:12px;color:#6b7280;">Revenue</td>
+                </tr>
+                <tr>
+                  <td style="padding:2px 4px;"><span style="display:inline-block;background-color:{{scoreBadgeBg scores.problemSeverity}};color:{{scoreBadgeColor scores.problemSeverity}};font-size:13px;font-weight:700;padding:2px 8px;border-radius:8px;">{{scores.problemSeverity}}</span></td>
+                  <td style="padding:2px 4px;"><span style="display:inline-block;background-color:{{scoreBadgeBg scores.marketTiming}};color:{{scoreBadgeColor scores.marketTiming}};font-size:13px;font-weight:700;padding:2px 8px;border-radius:8px;">{{scores.marketTiming}}</span></td>
+                  <td style="padding:2px 4px;"><span style="display:inline-block;background-color:{{scoreBadgeBg scores.executionFeasibility}};color:{{scoreBadgeColor scores.executionFeasibility}};font-size:13px;font-weight:700;padding:2px 8px;border-radius:8px;">{{scores.executionFeasibility}}</span></td>
+                  <td style="padding:2px 4px;"><span style="display:inline-block;background-color:{{scoreBadgeBg scores.defensibility}};color:{{scoreBadgeColor scores.defensibility}};font-size:13px;font-weight:700;padding:2px 8px;border-radius:8px;">{{scores.defensibility}}</span></td>
+                  <td style="padding:2px 4px;"><span style="display:inline-block;background-color:{{scoreBadgeBg scores.revenueClarity}};color:{{scoreBadgeColor scores.revenueClarity}};font-size:13px;font-weight:700;padding:2px 8px;border-radius:8px;">{{scores.revenueClarity}}</span></td>
+                </tr>
+              </table>
+
+              <!-- Risks -->
+              <div style="margin-bottom:16px;">
+                <h4 style="margin:0 0 8px;color:#374151;font-size:13px;">⚠️ Risks & Mitigations</h4>
+                {{#each risks}}
+                <p style="margin:0 0 6px;font-size:13px;line-height:1.5;">
+                  <span style="color:#dc2626;font-weight:600;">{{risk}}</span>
+                  <span style="color:#6b7280;"> → </span>
+                  <span style="color:#166534;">{{mitigation}}</span>
+                </p>
+                {{/each}}
+              </div>
+
+              <!-- Validation Steps -->
+              <div style="margin-bottom:16px;">
+                <h4 style="margin:0 0 8px;color:#374151;font-size:13px;">✔️ Validate This Week</h4>
+                {{#each validationSteps}}
+                <p style="margin:0 0 4px;font-size:13px;color:#4b5563;">
+                  {{inc @index}}. {{this}}
+                </p>
+                {{/each}}
+              </div>
+
+              <!-- Founder's Quick Start -->
+              {{#if foundersQuickStart}}
+              <div style="background-color:#faf5ff;border:1px solid #e9d5ff;border-radius:8px;padding:12px;">
+                <h4 style="margin:0 0 6px;color:#7c3aed;font-size:13px;">⚡ Founder's Quick Start — Week 1</h4>
+                <p style="margin:0;color:#4b5563;font-size:13px;line-height:1.6;">{{foundersQuickStart}}</p>
+              </div>
+              {{/if}}
+
+            </td>
+          </tr>
+          {{/each}}
+
+          <!-- Also Considered -->
+          {{#if otherIdeas.length}}
+          <tr>
+            <td style="background-color:#f9fafb;padding:24px;border-left:1px solid #e5e7eb;border-right:1px solid #e5e7eb;border-top:2px solid #e5e7eb;">
+              <h2 style="margin:0 0 12px;color:#1f2937;font-size:16px;">💡 Also Considered</h2>
+              {{#each otherIdeas}}
+              <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:8px;">
+                <tr>
+                  <td>
+                    <span style="display:inline-block;background-color:{{scoreBadgeBg scores.weightedTotal}};color:{{scoreBadgeColor scores.weightedTotal}};font-size:11px;font-weight:700;padding:2px 8px;border-radius:8px;margin-right:8px;">
+                      {{fixedScore scores.weightedTotal}}
+                    </span>
+                    <strong style="color:#1f2937;font-size:14px;">{{name}}</strong>
+                    <span style="color:#6b7280;font-size:13px;"> — {{oneLiner}}</span>
+                  </td>
+                </tr>
+              </table>
+              {{/each}}
+            </td>
+          </tr>
+          {{/if}}
+
+          <!-- Market Gaps -->
+          <tr>
+            <td style="background-color:#ffffff;padding:24px;border-left:1px solid #e5e7eb;border-right:1px solid #e5e7eb;border-top:1px solid #e5e7eb;">
+              <h2 style="margin:0 0 12px;color:#1f2937;font-size:16px;">🔍 Underserved Gaps</h2>
+              {{#each gaps}}
+              <p style="margin:0 0 6px;color:#4b5563;font-size:13px;line-height:1.5;">• {{this}}</p>
+              {{/each}}
+            </td>
+          </tr>
+
+          <!-- Sources -->
+          <tr>
+            <td style="background-color:#f9fafb;padding:24px;border-left:1px solid #e5e7eb;border-right:1px solid #e5e7eb;border-top:1px solid #e5e7eb;">
+              <h2 style="margin:0 0 12px;color:#1f2937;font-size:16px;">📚 Research Sources</h2>
+              {{#each sources}}
+              <p style="margin:0 0 4px;font-size:12px;word-break:break-all;">
+                <a href="{{this}}" style="color:#6366f1;text-decoration:none;">{{this}}</a>
+              </p>
+              {{/each}}
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="background-color:#1f2937;border-radius:0 0 12px 12px;padding:24px;text-align:center;">
+              {{#if tomorrowDomain}}
+              <p style="margin:0 0 8px;color:#9ca3af;font-size:13px;">Tomorrow's Domain</p>
+              <p style="margin:0 0 16px;color:#e0e7ff;font-size:15px;font-weight:600;">{{tomorrowDomain}}</p>
+              {{/if}}
+              <p style="margin:0;color:#6b7280;font-size:11px;">Generated by Startup Ideas Pipeline · Powered by Claude</p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

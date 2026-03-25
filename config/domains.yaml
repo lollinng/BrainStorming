@@ -1,0 +1,30 @@
+# Daily domain schedule for startup idea brainstorming
+# Priority: calendar (specific date) > weekly (day of week) > rotation (cycle)
+
+calendar:
+  "2026-03-25": "AI-powered personal finance tools"
+
+weekly:
+  monday: "FinTech and personal finance"
+  tuesday: "HealthTech and digital wellness"
+  wednesday: "EdTech and skill development"
+  thursday: "Climate tech and sustainability"
+  friday: "Creator economy and content tools"
+  saturday: null
+  sunday: null
+
+rotation:
+  - "AI agents for small business"
+  - "Food tech and restaurant automation"
+  - "Real estate technology"
+  - "Remote work and async collaboration tools"
+  - "Supply chain and logistics optimization"
+  - "Mental health and therapy tech"
+  - "Pet care and veterinary tech"
+
+settings:
+  recipient: "you@example.com"
+  sender: "you@gmail.com"
+  max_ideas: 3
+  top_ideas: 3
+  whatsapp_recipient: "+91XXXXXXXXXX"
